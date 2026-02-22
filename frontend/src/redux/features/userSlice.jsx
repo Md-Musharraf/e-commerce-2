@@ -48,12 +48,55 @@ export const userLogout = createAsyncThunk("auth/logout", async (_, { rejectWith
   }
 });
 
+export const generateOtp = createAsyncThunk(
+  "auth/generate-otp",
+  async (email, { rejectWithValue }) => {
+    try {
+      const res = await axios.post("/auth/generate-otp", { email });
+      toast.success(res.data.message);
+      return res.data;
+    } catch (error) {
+      toast.error(error.response.data.message);
+      return rejectWithValue(error.response.data);
+    }
+  },
+);
+
+export const verifyGeneretedOtp = createAsyncThunk(
+  "auth/verify-genereted-otp",
+  async (data, { rejectWithValue }) => {
+    try {
+      const res = await axios.post("/auth/verify-otp", data);
+      toast.success(res.data.message);
+      return res.data;
+    } catch (error) {
+      toast.error(error.response.data.message);
+      return rejectWithValue(error.response.data);
+    }
+  },
+);
+
+export const updatePassword = createAsyncThunk(
+  "auth/update-password",
+  async (data, { rejectWithValue }) => {
+    try {
+      const res = await axios.patch("/auth/update-password", data);
+      toast.success(res.data.message);
+      return res.data;
+    } catch (error) {
+      toast.error(error.response.data.message);
+      return rejectWithValue(error.response.data);
+    }
+  },
+);
+
 const userSlice = createSlice({
   name: "user",
   initialState: {
     value: null,
     isLoading: false,
     error: null,
+    isHide: true,
   },
   reducers: {},
   extraReducers: (builder) => {
@@ -72,7 +115,7 @@ const userSlice = createSlice({
         state.error = action.payload;
       })
       .addCase(loginUser.fulfilled, (state, action) => {
-        state.value = action.payload; // Login ke baad state mein user data daalna
+        state.value = action.payload;
         state.isLoading = false;
         state.error = null;
       })
@@ -85,6 +128,15 @@ const userSlice = createSlice({
         state.value = null;
         state.isLoading = false;
         state.error = null;
+      })
+      .addCase(generateOtp.pending, (state, action) => {
+        state.isHide = true;
+      })
+      .addCase(generateOtp.fulfilled, (state) => {
+        state.isHide = false;
+      })
+      .addCase(generateOtp.rejected, (state, action) => {
+        state.isHide = true;
       });
   },
 });

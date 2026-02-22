@@ -1,50 +1,67 @@
+import { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
-import Home from "../pages/home/Home";
-import Login from "../pages/login/Login";
-import Register from "../pages/register/Register";
-import Search from "../pages/search/Search";
-import Cart from "../user/cart/Cart";
-import Profile from "../user/profile/Profile";
-import Dashboard from "../admin/Dashboard";
+
+// Lazy imports
+const Home = lazy(() => import("../pages/home/Home"));
+const Login = lazy(() => import("../pages/login/Login"));
+const Register = lazy(() => import("../pages/register/Register"));
+const Search = lazy(() => import("../pages/search/Search"));
+const Cart = lazy(() => import("../user/cart/Cart"));
+const Profile = lazy(() => import("../user/profile/Profile"));
+const Dashboard = lazy(() => import("../admin/Dashboard"));
+const ForgetPassword = lazy(() => import("../pages/forgot/ForgetPassword"));
+const UpdatePassword = lazy(() => import("../pages/updatePassword/UpdatePassword"));
 
 const Mainroute = () => {
   return (
-    <Routes>
-      <Route
-        path="/"
-        element={<Home />}
-      />
+    <Suspense fallback={<h1>Loading...</h1>}>
+      <Routes>
+        <Route
+          path="/"
+          element={<Home />}
+        />
 
-      <Route
-        path="/login"
-        element={<Login />}
-      />
+        <Route
+          path="/login"
+          element={<Login />}
+        />
 
-      <Route
-        path="/register"
-        element={<Register />}
-      />
+        <Route
+          path="/register"
+          element={<Register />}
+        />
 
-      <Route
-        path="/search"
-        element={<Search />}
-      />
+        <Route
+          path="/search"
+          element={<Search />}
+        />
 
-      <Route
-        path="/cart"
-        element={<Cart />}
-      />
+        <Route
+          path="/cart"
+          element={<Cart />}
+        />
 
-      <Route
-        path="/profile"
-        element={<Profile />}
-      />
+        <Route
+          path="/profile"
+          element={<Profile />}
+        />
 
-      <Route
-        path="/admin/dashboard"
-        element={<Dashboard />}
-      />
-    </Routes>
+        <Route
+          path="/admin/dashboard"
+          element={<Dashboard />}
+        />
+
+        <Route
+          path="/forget-password"
+          element={<ForgetPassword />}
+        />
+
+        <Route
+          path="/update-password"
+          element={<UpdatePassword />}
+        />
+      </Routes>
+    </Suspense>
   );
 };
 

@@ -77,7 +77,7 @@ const Login = () => {
               <label htmlFor="remember">Remember me</label>
             </div>
             <a
-              href="/forgot"
+              href="/forget-password"
               className="forgot-link"
             >
               Forgot Password?
